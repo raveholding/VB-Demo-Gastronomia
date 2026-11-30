@@ -29,6 +29,13 @@ La misma demo armada para 8 tipos de negocio, cada uno en su carpeta, con su car
 También funciona `/?rubro=bar` (salta a la carpeta). Cada rubro guarda sus datos de ejemplo por separado en el navegador.
 La carta de cada rubro está en `fuente/capa-pizzeria/p11d-gr-datos.js`; ilustraciones y selector en `p11e-gr-ui.js`; carpetas y logos en `tools/vb_rubros.py`.
 
+## V27.45 · estética Vincular Business (29/11/2026)
+- **Barra lateral nueva** en secciones claras con íconos de color: Resumen · Salón y cocina (en dark kitchen, «Cocina») · Delivery y reparto · Ventas y caja · Productos y stock (con Fichas técnicas) · Clientes y fidelidad · Equipo · Carta y web · Sistema. Sin duplicados.
+- **«¿Qué querés hacer?»** arriba del Resumen: Vender, Salón, Comandas, Cocina, Delivery, Caja, Stock e insumos y Club.
+- **Datos completos:** 5 semanas de ventas, ventas de hoy desde la apertura y **un cierre de caja sellado por día** (medios de pago, retiros, pagos a proveedor y diferencias de arqueo).
+- Finanzas y Contabilidad no se muestran (se habilitan sólo si el cliente las pide).
+- Capa en `fuente/p11v-cfg.js` (secciones y botones de gastronomía) + `fuente/p11v-vbnuevo.js` (común a las demos).
+
 ## Cómo se compila
 ```
 sh tools/build.sh

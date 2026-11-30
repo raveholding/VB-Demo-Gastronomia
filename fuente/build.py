@@ -57,6 +57,9 @@ if os.path.exists('p3s-fraccion.js') and 'p3s-fraccion.js' not in parts: parts.i
 if PROFILE=='pizza':
     i=parts.index('p5c-menusec.js')
     parts[i:i]=['p11a-pizza-datos.js','p11d-gr-datos.js','p11b-pizza-circuito.js','p11c-pizza-pantallas.js','p11e-gr-ui.js']  # V27.36 · rubros gastronómicos (p11d/p11e)
+# V27.45 · estética Vincular Business (barra en secciones con íconos, botones grandes, cierres de ejemplo, sin Finanzas)
+if PROFILE=='pizza' and os.path.exists('p11v-vbnuevo.js'):
+    i=parts.index('p5-menu-boot.js');parts[i:i]=['p11v-cfg.js','p11v-vbnuevo.js']
 # V26.37 · Centro Inteligente (p10-centro.js): módulo aislado.
 # V26.40: aprobado por el dueño para Almacén RAVE (apagado por defecto; lo activa el administrador). Kini no lo lleva salvo CI=1.
 # raveV2 (solo) y Kini no llevan el Centro Inteligente: es de raveV3 y de Almacén RAVE (apagado)
