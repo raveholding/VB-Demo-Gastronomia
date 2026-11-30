@@ -15,18 +15,20 @@ const VBN_CSS=`
 #qa-grid button:active{transform:scale(.97)}
 #qa-grid button .qi{font-size:1.85rem;line-height:1;flex:none}
 #qa-grid button small{display:block;font-weight:500;font-size:.78rem;color:var(--mut);margin-top:.15rem}
-#qa-grid button.pri{background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 65%,#fff));color:#fff;border-color:transparent;box-shadow:0 10px 24px color-mix(in srgb,var(--gold) 35%,transparent)}
-#qa-grid button.pri small{color:rgba(255,255,255,.9)}
+#qa-grid button.pri{background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 65%,#fff));color:var(--vbn-pri-ink,#fff);border-color:transparent;box-shadow:0 10px 24px color-mix(in srgb,var(--gold) 35%,transparent)}
+#qa-grid button.pri small{color:var(--vbn-pri-ink,#fff);opacity:.85}
 #qa-grid button.warn{border-color:#d9a441}
 #side a[data-ux] .qs-e{display:inline-grid;place-items:center;flex:none;width:1.7rem;font-size:1.15rem;line-height:1}
 #side a.ux-pos-btn .qs-e{font-size:1.25rem}
 #side .ux-sec{letter-spacing:.3px}
 body.vb-dlg-open #vbg-pill,body.vb-dlg-open .vbk-fab{display:none!important}
 @media(min-width:901px) and (max-width:2100px){#top #devtag{display:none}#top .ux-search{max-width:220px}}
+@media(max-width:560px){#as-open{font-size:0!important;padding:.45rem .65rem!important;min-width:0}#as-open::before{content:"✨";font-size:1.1rem}}
 @media(max-width:600px){#qa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#qa-grid button{min-width:0;padding:.7rem .6rem;gap:.5rem;font-size:1rem}#qa-grid button>span:last-child{min-width:0;overflow-wrap:anywhere}#qa-grid button.pri{grid-column:1/-1;min-height:80px;font-size:1.2rem}}
 @media(max-width:900px){#vb-tab button{min-height:56px}#view{padding-bottom:6.5rem!important}#top a[href="#menu"]{display:none!important}#top{overflow-x:auto;scrollbar-width:none}#top::-webkit-scrollbar{display:none}}`;
 {const st=document.createElement('style');st.id='vbn-css';st.textContent=VBN_CSS;document.head.appendChild(st);}
 const VBN=window.VBN_CFG||{};
+if(VBN.priInk)document.documentElement.style.setProperty('--vbn-pri-ink',VBN.priInk);
 const VBN_BASE_EMO={vender:'🛒',inicio:'📊',centro:'✨',caja:'💵',presup:'📝',club:'⭐',clientes:'👥',crm:'💬',push:'🔔',inventario:'📦',mermas:'♻️',proveedores:'🤝',precios:'🏷️',etiquetas:'🏷️',
  personal:'🕒',equipo:'🕒',rrhh:'🧑‍💼',portal:'🙋',tareas:'✅',seguridad:'🛡️',menuadmin:'🌐',legal:'⚖️',reparto:'🚚',copiloto:'🗺️',pedidos:'🛵',
  config:'⚙️',modulos:'🧩',roles:'🔐',auditoria:'🕵️',integ:'🔌',impex:'📤',dispositivos:'🖨️',nube:'☁️',copias:'💾'};
@@ -45,6 +47,7 @@ function vbnSecs(){try{Object.keys(VBN_OF).forEach(k=>{UX_SEC_OF[k]=VBN_OF[k];})
 vbnSecs();
 {const _h=window.uxSecHook;window.uxSecHook=k=>{const n=VBN.names&&VBN.names[k];const v=typeof n==='function'?n():n;return v||(_h&&_h(k))||'';};}
 function vbnSide(){const sd=document.getElementById('side');if(!sd)return;
+ if(VBN.order){let prev=null;VBN.order.forEach(k=>{const a=sd.querySelector('a[data-ux="'+k+'"]');if(!a)return;if(prev&&prev.parentNode===a.parentNode&&prev.nextSibling!==a)prev.after(a);prev=a;});}
  sd.querySelectorAll('.ux-sec[data-s]').forEach(x=>{const n=VBN.names&&VBN.names[x.dataset.s];const v=typeof n==='function'?n():n;const sp=x.querySelector('.sp');if(v&&sp&&sp.textContent!==v)sp.textContent=v;});
  sd.querySelectorAll('a[data-ux]').forEach(a=>{let e=VBN_EMO[a.dataset.ux]||VBN_EMO[a.dataset.id];if(typeof e==='function')e=e();if(!e)return;const old=a.querySelector('.qs-e');if(old){if(old.textContent!==e)old.textContent=e;return;}
   const ic=a.querySelector('svg');const s=document.createElement('span');s.className='qs-e';s.setAttribute('aria-hidden','true');s.textContent=e;if(ic)ic.replaceWith(s);else a.insertBefore(s,a.firstChild);});}
@@ -68,7 +71,8 @@ function vbnPaint(){if(curScreen!=='inicio')return;const v=$('#view');if(!v||$('
   /* si hoy todavía no hay ventas de ejemplo, se suman algunas desde la apertura hasta ahora (copiadas de ayer) */
   {const b0=new Date(hoy+'T00:00:00').getTime(),ini=b0+9.5*3600000,fin=Date.now()-10*60000;
    if(fin>ini&&!S.sales.some(s=>dkey(s.ts)===hoy)){const ay=S.sales.filter(s=>dkey(s.ts)===dkey(b0-12*3600000)&&s.status!=='anulada').sort((x,y)=>x.ts-y.ts);
-    const os=S.sessions.find(x=>!x.closedAt&&String(x.caja||1)==='1')||S.sessions.find(x=>!x.closedAt);
+    let os=S.sessions.find(x=>!x.closedAt&&String(x.caja||1)==='1')||S.sessions.find(x=>!x.closedAt);
+    if(!os){const reg=(S.registers||[])[0]||{};os={id:'hoy-'+hoy.replace(/-/g,''),caja:1,regId:reg.id||'r1',regName:reg.name||'Caja 1',branchId:reg.branchId||'',openedBy:(S.users&&S.users[0]&&S.users[0].name)||'ADMIN',openedAt:b0+9*3600000,opening:5000000,closedAt:0,demo:true};S.sessions.push(os);}
     const n=Math.min(ay.length,Math.max(2,Math.round((fin-ini)/3600000*1.5)));
     for(let k=0;k<n;k++){const o=JSON.parse(JSON.stringify(ay[(k*3)%ay.length]));o.id='hy'+k+'_'+hoy.replace(/-/g,'');o.ts=ini+Math.round((k+0.5)/n*(fin-ini));if(os){o.sessId=os.id;o.caja=os.caja||1;}delete o.arca;delete o.cae;S.sales.push(o);}}}
   /* historial de 5 semanas: se completan los días anteriores copiando la forma de días reales (para gráficos y comparativos completos) */
