@@ -10,3 +10,6 @@ python3 tools/vb_gastro.py club.webmanifest
 python3 tools/vb_gastro.py sw.js
 python3 tools/vb_rubros.py
 for f in index.html */index.html; do case "$f" in fuente/*|tools/*) continue;; esac; python3 tools/vb_guia.py gastronomia "$f" >/dev/null; done
+
+# V27.46 · pie fiscal, arrepentimiento, aviso de transferencias y vender fraccionado
+for f in index.html */index.html; do [ "$f" = "fuente/index.html" ] || python3 tools/vb_comercio.py "$f"; done

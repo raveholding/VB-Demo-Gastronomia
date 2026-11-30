@@ -29,6 +29,12 @@ La misma demo armada para 8 tipos de negocio, cada uno en su carpeta, con su car
 También funciona `/?rubro=bar` (salta a la carpeta). Cada rubro guarda sus datos de ejemplo por separado en el navegador.
 La carta de cada rubro está en `fuente/capa-pizzeria/p11d-gr-datos.js`; ilustraciones y selector en `p11e-gr-ui.js`; carpetas y logos en `tools/vb_rubros.py`.
 
+## V27.46 · cobros, legales de la web y venta fraccionada (30/11/2026)
+- **Vender fraccionado:** en Vender, cada renglón tiene «✂️ Fraccionar»: ¼, ½, ¾, otra fracción, por importe ($) o unidades sueltas del envase (cigarrillos, huevos, caramelos); el precio y el stock se descuentan en proporción.
+- **Aviso de transferencias:** cuando una venta o cobro entra por transferencia o QR, el sistema confirma **por voz** y con **notificación** que la plata ya impactó (botón «💸 Cobros» con el historial, voz y notificaciones activables y «Simular transferencia»). En la demo la acreditación es simulada; en el sistema del cliente se conecta con su cuenta de Mercado Pago u otra billetera.
+- **Pie de la web:** razón social, CUIT, condición frente al IVA, domicilio y contacto, con el **QR de Data Fiscal (F. 960/D de ARCA)** y el **botón de arrepentimiento** (Res. 424/2020): sin registrarse, entrega un código de identificación al instante y el pedido aparece en «💸 Cobros → Arrepentimientos». Los datos fiscales son de ejemplo.
+- Módulo común en `tools/vb_comercio.js` con la configuración `tools/vb_comercio_cfg.js`; se aplica con `python3 tools/vb_comercio.py index.html` (incluido en el armado).
+
 ## V27.45 · estética Vincular Business (29/11/2026)
 - **Barra lateral nueva** en secciones claras con íconos de color: Resumen · Salón y cocina (en dark kitchen, «Cocina») · Delivery y reparto · Ventas y caja · Productos y stock (con Fichas técnicas) · Clientes y fidelidad · Equipo · Carta y web · Sistema. Sin duplicados.
 - **«¿Qué querés hacer?»** arriba del Resumen: Vender, Salón, Comandas, Cocina, Delivery, Caja, Stock e insumos y Club.
