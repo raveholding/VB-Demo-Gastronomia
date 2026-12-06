@@ -88,3 +88,10 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 ## V27.60 · Demos iguales (01/12/2026)
 - Vender más visual (V27.39 de Almacén RAVE): «⚡ Más vendidos» arriba, tarjetas con foto o ícono y precio grande, ticket fijo y barra inferior en el celular.
 - El ticket usa el mismo ícono del producto cuando no tiene foto.
+
+## V27.64 · estética final de Vincular Business (06/12/2026)
+- Diseño negro y naranja como el Punto de Venta gratis y AlmacenRAVE; Configuración con secciones a la izquierda y filas con interruptores.
+- **Funciones que se prenden y apagan** (Configuración → Funciones): cobros digitales, recargos y descuentos por medio de pago, fiado y cuenta corriente y huella.
+- Plan VB Crecer; el asistente de voz e IA queda para VB Total.
+- Se aplica con `python3 <AlmacenRAVE>/tools/demos/vb_final.py mayorista index.html` (idempotente).
+- **Preguntas al pedir:** al cargar un bife pregunta el punto (vuelta y vuelta, jugoso, a punto, bien cocido); también hamburguesas, cocción de la pizza, leche del café y hielo de los tragos. Queda en la comanda y también en la carta del cliente. Se apaga en Funciones. Gastronomía: `VBF_EXTRA=<AlmacenRAVE>/tools/demos/vb_gastro_opciones.js` en cada index.html.
