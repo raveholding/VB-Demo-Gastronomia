@@ -95,3 +95,7 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 - Plan VB Crecer; el asistente de voz e IA queda para VB Total.
 - Se aplica con `python3 <AlmacenRAVE>/tools/demos/vb_final.py mayorista index.html` (idempotente).
 - **Preguntas al pedir:** al cargar un bife pregunta el punto (vuelta y vuelta, jugoso, a punto, bien cocido); también hamburguesas, cocción de la pizza, leche del café y hielo de los tragos. Queda en la comanda y también en la carta del cliente. Se apaga en Funciones. Gastronomía: `VBF_EXTRA=<AlmacenRAVE>/tools/demos/vb_gastro_opciones.js` en cada index.html.
+
+## V27.67 · frente de la carta según el tipo de negocio (06/12/2026)
+- En la computadora, arriba de la carta: portada para cada tipo (restaurante, parrilla, pizzería, bar, café, cadena, dark kitchen y food truck) con horario, «Ver la carta», WhatsApp y los más pedidos (abren el plato). En el celular, la carta de siempre.
+- Se aplica con `VBF_EXTRA=<AlmacenRAVE>/tools/demos/vb_gastro_opciones.js:<AlmacenRAVE>/tools/demos/vb_gastro_frente.js`.
