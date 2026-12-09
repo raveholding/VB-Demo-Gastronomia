@@ -16350,6 +16350,14 @@ const FRONT=function(){
    +'<div class="gfx-plate" aria-hidden="true">'+(items[0]?'<div class="gfx-pi">'+(q('.pi',items[0])||{innerHTML:''}).innerHTML+'</div>':'')+'</div></div></header>'
    +(items.length?'<div class="gfx-in" id="gfx-dest"><h2>Los más pedidos</h2><div class="gfx-grid">'+items.map(function(it,i){var b=q('b',it),pr=q('.pr',it),ds=q('p',it);return '<button type="button" data-it="'+i+'"><span class="gfx-art">'+(q('.pi',it)||{innerHTML:''}).innerHTML+'</span><b>'+esc(b?b.childNodes[0].textContent:'')+'</b><small>'+esc(ds?ds.textContent:'')+'</small><span class="gfx-pr">'+esc(pr?pr.textContent.split('·')[0]:'')+'</span></button>';}).join('')+'</div><h2 id="gfx-carta">La carta</h2></div>':'')+'</section>';
   root.insertAdjacentHTML('beforebegin',h);
+  var LEG='https://vincularbusiness.com.ar/legal';
+  var ft='<section id="gfx2" style="--g1:'+t[0]+';--g2:'+t[1]+'"><div class="gfx-in">'
+   +'<div class="gfx-club"><div><p class="gfx-k2">Club de clientes</p><h2>Cada pedido suma</h2><ul><li>🎟️ Sellos por cada compra</li><li>💸 10% de vuelta los martes</li><li>🎂 15% en tu cumpleaños</li><li>🏷️ Cupones exclusivos</li></ul><a href="#" data-g="carta" class="gfx-b">Crear mi cuenta gratis</a></div>'
+   +'<div class="gfx-tiers"><div><b>Bronce</b><small>Desde el primer pedido</small></div><div><b>Plata</b><small>Más sellos y cupones</small></div><div><b>Oro</b><small>Beneficios VIP</small></div></div></div>'
+   +'<div class="gfx-loc"><div><p class="gfx-k2">Dónde estamos</p><h2>Horarios y zonas de entrega</h2><p class="gfx-p">'+(hor?esc(hor):'Martes a domingo · 19:30 a 00:30')+'</p><p class="gfx-p">Calle Ficticia 123, Salta Capital (datos de ejemplo)</p><a href="https://maps.google.com" target="_blank" rel="noopener" class="gfx-b gfx-b2">Cómo llegar</a></div>'
+   +'<ul class="gfx-zon"><li><span>Centro y zona cercana</span><b>$1.200</b></li><li><span>Barrios próximos</span><b>$2.000</b></li><li><span>Zona extendida</span><b>$3.200</b></li></ul></div>'
+   +'</div><footer class="gfx-ft"><div class="gfx-in"><b>'+esc(nm)+'</b><span><a href="'+LEG+'" target="_blank" rel="noopener">Términos y condiciones</a><a href="'+LEG+'" target="_blank" rel="noopener">Política de privacidad</a><a href="'+LEG+'" target="_blank" rel="noopener">Arrepentimiento y cancelación</a></span><small>Desarrollado por <a href="https://vincularbusiness.com.ar" target="_blank" rel="noopener">VINCULAR BUSINESS</a> · Demo con datos de ejemplo</small></div></footer></section>';
+  root.insertAdjacentHTML('afterend',ft);
   q('#gfx').addEventListener('click',function(e){var a=e.target.closest('[data-g],[data-it]');if(!a)return;e.preventDefault();
    if(a.dataset.g==='dest')return(q('#gfx-dest')||root).scrollIntoView({behavior:'smooth'});
    if(a.dataset.g==='carta')return root.scrollIntoView({behavior:'smooth'});
@@ -16378,7 +16386,21 @@ const CSS=`#gfx{display:none;font-family:"Plus Jakarta Sans",Inter,system-ui,-ap
 .gfx-grid button{font:inherit;text-align:left;display:grid;gap:6px;padding:12px 12px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:#151313;color:#fff;cursor:pointer;transition:transform .15s,border-color .15s}
 .gfx-grid button:hover{transform:translateY(-3px);border-color:var(--g1)}
 .gfx-art{aspect-ratio:4/3;border-radius:14px;background:#141010;display:grid;place-items:center;overflow:hidden}.gfx-art svg{width:100%;height:100%}
-.gfx-grid b{font-size:16px}.gfx-grid small{color:#a8a29e;font-size:13px;line-height:1.4;min-height:36px}.gfx-pr{font-weight:800;font-size:17px;color:#fff}`;
+.gfx-grid b{font-size:16px}.gfx-grid small{color:#a8a29e;font-size:13px;line-height:1.4;min-height:36px}.gfx-pr{font-weight:800;font-size:17px;color:#fff}
+#gfx2{display:none;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;color:#1b1713;background:#FBF8F3;padding-top:30px}
+@media (min-width:900px){#gfx2{display:block}}
+#gfx2 .gfx-in{max-width:1160px;margin:0 auto;padding:0 24px}
+#gfx2 h2{margin:6px 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:34px;letter-spacing:-.02em;font-weight:700}
+.gfx-k2{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--g1)}
+.gfx-club,.gfx-loc{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:#fff;border:1px solid #E7DFD2;border-radius:24px;padding:34px;margin:0 0 22px;box-shadow:0 18px 40px rgba(60,40,10,.06)}
+.gfx-club ul{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-weight:600}
+.gfx-b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--g1);color:#fff;font-weight:700;text-decoration:none}.gfx-b2{background:#1b1713}
+.gfx-tiers{display:grid;gap:10px}.gfx-tiers div{padding:16px 18px;border-radius:16px;background:#F4EEE4;border:1px solid #E7DFD2;display:flex;flex-direction:column}.gfx-tiers div:nth-child(2){background:#ECEBEE}.gfx-tiers div:nth-child(3){background:#FBEFC9}.gfx-tiers small{color:#6b645b}
+.gfx-p{margin:0 0 8px;color:#4b4540;font-size:16px}
+.gfx-zon{list-style:none;padding:0;margin:0;display:grid;gap:10px}.gfx-zon li{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:#F4EEE4;font-weight:600}.gfx-zon b{color:var(--g1)}
+.gfx-ft{background:#1b1713;color:#e9e3d8;margin-top:36px;padding:26px 0}.gfx-ft .gfx-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}.gfx-ft span{display:flex;gap:18px;flex-wrap:wrap}.gfx-ft a{color:#e9e3d8;text-decoration:none;font-size:14px}.gfx-ft a:hover{text-decoration:underline}.gfx-ft small{margin-left:auto;color:#a39b8d}
+.gfx-hero h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+`;
 const o=buildPubDoc;buildPubDoc=function(){const h=o.apply(this,arguments);const inj='<style id="gfx-css">'+CSS+'</style><script>('+FRONT.toString()+')();<\/script>';return h.includes('</body>')?h.replace(/<\/body>(?![\s\S]*<\/body>)/,inj+'</body>'):h+inj;};
 })();
 </script>
