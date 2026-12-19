@@ -99,3 +99,11 @@ Desarrollado por **VINCULAR BUSINESS** · Celular (387) 4484132 · https://www.v
 ## V27.67 · frente de la carta según el tipo de negocio (06/12/2026)
 - En la computadora, arriba de la carta: portada para cada tipo (restaurante, parrilla, pizzería, bar, café, cadena, dark kitchen y food truck) con horario, «Ver la carta», WhatsApp y los más pedidos (abren el plato). En el celular, la carta de siempre.
 - Se aplica con `VBF_EXTRA=<AlmacenRAVE>/tools/demos/vb_gastro_opciones.js:<AlmacenRAVE>/tools/demos/vb_gastro_frente.js`.
+
+## V27.74 · listas nuevas, Vender con cantidad y acceso por el logo (19/12/2026)
+- **Listas** con el diseño nuevo de Vincular Business: «Filtrar», «Columnas» y «Fecha» al lado del buscador, paginado abajo (filas por página), columnas que se ocultan y se recuerdan, iniciales del nombre y botón de WhatsApp.
+- **Vender:** se elige el artículo, el cursor pasa a la cantidad y con Enter vuelve a «Buscar». Con el lector de código suma 1 y sigue.
+- **Periféricos y ticket:** «¿Qué querés configurar?» baja hasta la sección elegida e interruptores con su forma (balanza).
+- **Para entrar al sistema:** doble clic en el logo de la web o «Acceso del equipo»; lo indica una franja chica abajo en la web (se puede cerrar). Sin claves: se elige el usuario.
+- **Sin Centro Inteligente** en la demo (es del plan Pro y Total). «Menú y web» con Menú público y Legal.
+- Se aplica sobre el `index.html` publicado con `python3 tools/vb_v2.py index.html` (kit en `tools/vb2_kit.js`, armado desde la fuente de AlmacenRAVE).
