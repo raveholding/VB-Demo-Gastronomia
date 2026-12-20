@@ -6,8 +6,8 @@
   "standalone",
   "minimal-ui"
  ],
- "background_color": "#0b0a0a",
- "theme_color": "#0b0a0a",
+ "background_color": "#242220",
+ "theme_color": "#242220",
  "scope": "./",
  "icons": [
   {
@@ -28,8 +28,8 @@
   }
  ],
  "id": "./?app=sistema",
- "name": "Mi Café · Sistema",
- "short_name": "Mi Café",
+ "name": "Gastronomía Demo · Sistema",
+ "short_name": "VB",
  "description": "Sistema de gestión: ventas, caja, stock, clientes, reparto y seguridad.",
  "start_url": "./#acceso",
  "orientation": "any",
