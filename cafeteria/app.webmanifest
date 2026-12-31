@@ -27,7 +27,7 @@
    "purpose": "maskable"
   }
  ],
- "id": "./?app=sistema",
+ "id": "/?app=sistema&de=vb-demo-vb-demo-gastronomia-cafeteria-v2",
  "name": "Gastronomía Demo · Sistema",
  "short_name": "Gastronomía",
  "description": "Sistema de gestión: ventas, caja, stock, clientes, reparto y seguridad.",
